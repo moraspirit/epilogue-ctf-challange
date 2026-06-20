@@ -1,65 +1,138 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen selection:bg-primary-container selection:text-on-primary bg-background text-on-surface font-body-md">
+      {/* Subtle Background Grid Overlay */}
+      <div className="fixed inset-0 grid-overlay pointer-events-none z-0"></div>
+
+      {/* TopNavBar */}
+      <nav className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-background/80 backdrop-blur-md border-b border-outline-variant dark:border-outline-variant">
+        <div className="font-headline-md text-headline-md text-on-surface tracking-widest">
+          EPILOGUE
+        </div>
+        <div className="hidden md:flex items-center gap-gutter">
+          <a className="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">
+            ABOUT
+          </a>
+          <a className="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">
+            RULES
+          </a>
+          <a className="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">
+            CONTACT
+          </a>
+        </div>
+        <button className="bg-primary-container text-on-primary font-label-caps text-label-caps px-6 py-2 cyber-border hover:bg-primary-fixed-dim transition-all active:scale-95 duration-150">
+          BUY TICKETS
+        </button>
+      </nav>
+
+      <main className="relative z-10 pt-16">
+        {/* Hero Section */}
+        <section className="min-h-[calc(100vh-64px)] flex flex-col md:flex-row items-center px-margin-mobile md:px-margin-desktop gap-12 py-12 md:py-0 overflow-hidden">
+          {/* Hero Left: Branding & Copy */}
+          <div className="flex-1 space-y-6 max-w-2xl">
+            <div className="space-y-1">
+              <p className="font-label-caps text-label-caps text-primary-fixed tracking-[0.2em] flex items-center gap-2">
+                <span className="w-2 h-2 bg-primary-fixed inline-block animate-pulse"></span>
+                A NIGHT OF MUSICAL BRILLIANCE
+              </p>
+              <h1 className="font-display-lg text-[64px] md:text-display-lg leading-none text-primary-fixed neon-glow uppercase">
+                EPILOGUE 26
+              </h1>
+            </div>
+            <div className="space-y-4">
+              <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface font-bold">
+                You weren't supposed to find this.
+              </h2>
+              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-lg leading-relaxed">
+                This is not a game with instructions.
+                This is not a tutorial.
+                If you need to be told where to start — you're already lost.
+              </p>
+              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-lg leading-relaxed">
+                The system has cracks. Find them.
+                The flag is real. The tickets are real.
+                The only question is whether you are.
+              </p>
+              <div className="bg-surface-container-low border-l-2 border-primary-fixed p-4 font-code-sm text-code-sm text-primary-fixed/80 bg-opacity-50">
+                <span className="opacity-50">[ ENCRYPTED_STUB ]</span><br/>
+                System initialization complete. Waveform patterns detected at 432Hz. Authorization token generated for the curious and the bold.
+              </div>
+            </div>
+            <div className="pt-4">
+              <button className="group relative flex items-center gap-4 bg-primary-container text-on-primary px-8 py-4 font-label-caps text-label-caps tracking-widest cyber-border transition-all" disabled>
+                <span>ENTER THE SYSTEM</span>
+                <span className="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+              </button>
+              <p className="mt-2 font-code-sm text-[10px] text-on-surface-variant/60">
+                Authorised personnel only. All access attempts are logged.
+              </p>
+            </div>
+          </div>
+
+          {/* Hero Right: High-Energy Visual */}
+          <div className="flex-1 w-full relative group">
+            <div className="absolute -top-10 -right-10 w-32 h-32 border-t-2 border-r-2 border-primary-fixed/30 pointer-events-none"></div>
+            <div className="absolute -bottom-10 -left-10 w-32 h-32 border-b-2 border-l-2 border-primary-fixed/30 pointer-events-none"></div>
+            <div className="relative overflow-hidden aspect-[4/5] md:aspect-square bg-surface-container-high border border-outline-variant">
+              <img className="w-full h-full object-cover grayscale contrast-125 opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 ease-in-out scale-105 group-hover:scale-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo69zvC2OkO5jZBuJj8HvqJTToa5PSb9_dJCF7W51yWSbLr4BsCzyVSCAITojBwWSEKDqyINxonJWwA6nMDFs_SoA3rKHmDue00yuqdb4F4w1-I468reL8iuAumxEkH-PfZADhox2kO-7m6y7AKXV9b3bsDu8BE82zCDj1z9FpJvDIeKK7-z8Q9Quydg1t81-I0fm_xCyhvpVVGPk35etmvxIFBf2XtNOSMk0gKguhwF1-fayJLRktWRQde7et9v7sdDNGF4UWPu9u" alt="Hero Image" />
+              {/* Digital Glitch Overlay Elements */}
+              <div className="absolute top-4 right-4 bg-background/80 backdrop-blur-sm border border-primary-fixed/50 px-3 py-1 font-code-sm text-code-sm text-primary-fixed">
+                REF_ID: //TRM_8829
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60"></div>
+            </div>
+          </div>
+        </section>
+
+        {/* Rules Section */}
+        <section className="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container border-t border-outline-variant relative">
+          <h2 className="font-headline-lg text-headline-lg text-primary-fixed mb-12">
+            DIRECTIVES
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="border-l-2 border-primary-fixed pl-6 py-2">
+              <p className="font-label-caps text-primary-fixed mb-2">RULE 1</p>
+              <p className="font-body-md text-on-surface">No automated scanners. No brute-force tools. Intelligence only.</p>
+            </div>
+            <div className="border-l-2 border-primary-fixed pl-6 py-2">
+              <p className="font-label-caps text-primary-fixed mb-2">RULE 2</p>
+              <p className="font-body-md text-on-surface">One flag exists. First valid submission wins.</p>
+            </div>
+            <div className="border-l-2 border-primary-fixed pl-6 py-2">
+              <p className="font-label-caps text-primary-fixed mb-2">RULE 3</p>
+              <p className="font-body-md text-on-surface">The path is linear. Each discovery leads to the next.</p>
+            </div>
+            <div className="border-l-2 border-primary-fixed pl-6 py-2">
+              <p className="font-label-caps text-primary-fixed mb-2">RULE 4</p>
+              <p className="font-body-md text-on-surface">If something looks like a dead end — look closer.</p>
+            </div>
+          </div>
+          <p className="mt-12 font-code-sm text-on-surface-variant italic">
+            The system does not forgive impatience.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        </section>
+
+        {/* Hidden Transmission Log - CTF Step 1 */}
+        <div dangerouslySetInnerHTML={{__html: `
+        <!-- You're already looking where most people don't. That's a good sign. -->
+        <section id="transmission-log" style="display:none;">
+          <p>TRANSMISSION // INTERCEPTED</p>
+          <p>
+            Search engines are obedient. They go where they're told — and they stay away from where they're not.
+            Find what this system has tried to hide from them.
+          </p>
+          <p>— ε</p>
+        </section>
+        `}} />
+
       </main>
+
+      {/* Footer */}
+      <footer className="w-full py-12 px-margin-mobile md:px-margin-desktop border-t border-outline-variant bg-surface text-center opacity-80">
+        <p className="font-code-sm text-code-sm text-on-tertiary-container terminal-typewriter inline-block">
+          © EPILOGUE SYSTEM — All sessions monitored. All anomalies recorded.
+        </p>
+      </footer>
     </div>
   );
 }
