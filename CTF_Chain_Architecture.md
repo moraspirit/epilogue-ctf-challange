@@ -1,8 +1,17 @@
 # 🚩 Browser-Based CTF Chain — System Architecture Document
 
-**Version:** 1.1 (Updated — Step 6 revised to CyberChef-based approach)
+**Version:** 1.2 (Updated — Step 6 revised: LSB steganography replaced with double-encoded API response)
 **Status:** Design Complete — Ready for Implementation
 **Purpose:** Single source of truth for the project's design, flow, technical decisions, and success criteria.
+
+---
+
+## Changelog
+
+| Date | Version | Change |
+|---|---|---|
+| 2026-06-21 | 1.2 | **Step 6 overhauled.** Removed LSB steganography + XOR brute force. Replaced with a double-encoded flag payload (Hex → then Base64) delivered directly in the `/api/vault` POST success response. Players decode using CyberChef: `From Base64` → `From Hex`. No image download or stego tools required. Simpler, more beginner-friendly, fully self-contained in the API response. |
+| — | 1.1 | Step 6 revised to CyberChef-based LSB approach (superseded by v1.2) |
 
 ---
 
@@ -17,7 +26,7 @@ The chain is built on **Next.js** (App Router), combining a React frontend with 
 - Client-side reverse engineering (XOR-obfuscated login logic)
 - Authentication bypass (JWT `alg:none` tampering)
 - API/network traffic analysis (hidden endpoint discovery)
-- Digital forensics / steganography (LSB extraction + cipher decoding via CyberChef)
+- Encoding recognition & decoding (Hex + Base64 via CyberChef)
 
 ---
 
@@ -174,14 +183,16 @@ ctf-chain/
 6. Server validates the value → responds with a JSON payload containing a **Google Drive share link** (set to "Anyone with the link can view") pointing to the stego image, plus accompanying hint text.
 7. **Leads to:** Step 6 (Steganography)
 
-### **Step 6 — Steganography Cracking** 🖼️
-1. Player downloads the image returned via the `/api/vault` JSON response.
-2. **Hint delivered (in the vault response text):** *"A well-known browser-based recipe tool can extract more than meets the eye."* — pointing players toward **CyberChef** (`gchq.github.io/CyberChef`).
-3. Player opens CyberChef in their browser (no install required) and uploads the image.
-4. Player applies the **"Extract LSB"** operation (RGB channels, bit 0) to pull the hidden data out of the image's least-significant bits.
-5. The extracted output is XOR-encrypted with a short key. Player chains an **"XOR Brute Force"** operation (key length 1–2 bytes, printable output filter) to recover the plaintext — no wordlist needed.
-6. Extracted message reveals:
-   - The **final flag**
+### **Step 6 — Encoding Decryption** 🔓
+1. The `/api/vault` POST success response contains a `payload` field — a string of double-encoded data.
+2. **Hint delivered (in the vault response):** *"The response has been encoded for transmission. Strip the outer layer first, then the inner."*
+3. Player opens **CyberChef** (`gchq.github.io/CyberChef`) in their browser — no installation required.
+4. Player pastes the `payload` string into the CyberChef Input box.
+5. Player applies two operations in sequence:
+   - **Step 1:** `From Base64` → decodes the outer layer, revealing a Hex string.
+   - **Step 2:** `From Hex` → decodes the inner layer, revealing the final plaintext message.
+6. Decoded message reveals:
+   - The **final flag** (`Epilogue{...}`)
    - A **Google Form link** for submission
 7. Player submits the flag via the form. 🏁 **Chain complete.**
 
@@ -195,8 +206,8 @@ ctf-chain/
 | 2 → 3 | `robots.txt` disallow entry | Path to `/portal-x7-admin` |
 | 3 → 4 | Dashboard message after normal login | *"Access level is checked, not your identity"* |
 | 4 → 5 | Cookie set post-admin-login + `/api/status` response | Decoded cookie value + mention of `/api/vault` |
-| 5 → 6 | Page text after vault POST success | *"A well-known browser-based recipe tool can extract more than meets the eye."* |
-| 6 → 🏁 | Extracted steganography message | Final flag + Google Form link |
+| 5 → 6 | `payload` field in vault POST success response | *"Strip the outer layer first, then the inner"* → CyberChef: From Base64 → From Hex |
+| 6 → 🏁 | Decoded CyberChef output | Final flag + Google Form link |
 
 ---
 
@@ -209,7 +220,7 @@ ctf-chain/
 | 3 | Weak/hardcoded credentials, reversible client-side obfuscation | Classic insecure authentication |
 | 4 | JWT `alg:none` acceptance | Real, well-documented JWT library vulnerability class |
 | 5 | Sensitive endpoint not access-controlled beyond JWT role, discoverable via traffic analysis | Broken access control / security through obscurity |
-| 6 | LSB steganography with weak XOR cipher | Data hidden in plain sight; simple encryption is trivially reversible with the right tool |
+| 6 | Sensitive data delivered as double-encoded payload (Hex → Base64) | Common obfuscation pattern used in phishing payloads, encoded C2 traffic, and API data hiding |
 
 ---
 
@@ -230,11 +241,11 @@ To prevent brute-forcing of guessable inputs, rate limiting is applied to the tw
 
 1. Initialize project: `create-next-app` with App Router.
 2. Store all secrets (JWT handling flags, credential values, vault validation value) in `.env.local` / Vercel environment variables.
-3. Prepare the stego image at build time: encode the flag message with your chosen XOR key, then embed it via LSB into `final-stego.png` using a script (e.g., Python `stegano` library). Place the finished image in `/public/images/`.
-4. Place `login-logic.js` and `final-stego.png` in `/public`.
+3. **Prepare the double-encoded flag payload:** Take the final plaintext message (flag + Google Form link), encode it as Hex, then Base64-encode the resulting Hex string. Store this encoded string as a constant in `/api/vault/route.ts`.
+4. Place `login-logic.js` in `/public/js/`.
 5. Verify `app/robots.ts` and `app/sitemap.ts` output correctly at `/robots.txt` and `/sitemap.xml`.
 6. Deploy to **Vercel** (`vercel deploy`) — API routes automatically become serverless functions.
-7. Pre-test the full chain end-to-end, including a **CyberChef verification**: confirm the "Extract LSB" → "XOR Brute Force" recipe successfully recovers the flag from the deployed image before launch.
+7. Pre-test the full chain end-to-end, including a **CyberChef verification**: confirm that pasting the `payload` value into CyberChef and applying `From Base64` → `From Hex` in sequence correctly recovers the final flag before launch.
 
 ---
 
@@ -246,7 +257,7 @@ To prevent brute-forcing of guessable inputs, rate limiting is applied to the tw
 | **No unintended shortcuts** | Each step requires its intended technique (e.g., login logic isn't guessable without reading the JS) |
 | **Hint clarity without over-explaining** | Players who pay attention can self-discover next steps without needing external help |
 | **Stable under concurrent load** | Multiple players can complete the chain simultaneously without interference |
-| **Verified crackability** | The JWT tampering path and the CyberChef LSB + XOR extraction recipe are all confirmed working end-to-end before launch |
+| **Verified crackability** | The JWT tampering path and the CyberChef `From Base64` → `From Hex` decoding recipe are all confirmed working end-to-end before launch |
 | **Clean finish** | Final flag + Google Form submission flow works reliably |
 
 ---
@@ -262,13 +273,12 @@ To prevent brute-forcing of guessable inputs, rate limiting is applied to the tw
 | Hidden admin login path | `/portal-x7-admin` |
 | Hidden vault endpoint | `/api/vault` (discovered via Network tab, not brute-forced) |
 | Decorative hint-carrying endpoint | `/api/status` |
-| Image delivery method | Google Drive share link (returned via `/api/vault` JSON response) |
-| Stego embedding method | LSB (Least Significant Bit) on RGB channels, bit 0 |
-| Stego cipher | XOR with a short key (1–2 bytes) |
-| Player extraction tool | CyberChef — `Extract LSB` → `XOR Brute Force` recipe (browser-based, no install) |
-| Image prep (build time) | Encode flag with XOR key, embed via LSB into `final-stego.png` using Python `stegano` library |
+| Flag delivery method | Double-encoded `payload` field in `/api/vault` POST success JSON response |
+| Encoding method | Plaintext → Hex → Base64 (encode in this order) |
+| Decoding method (player) | CyberChef: `From Base64` → `From Hex` (two operations, no install) |
+| Hint for Step 6 | *"The response has been encoded for transmission. Strip the outer layer first, then the inner."* |
 | Rate-limited endpoints | `/api/login`, `/api/vault` (via Upstash Redis + `@upstash/ratelimit`) |
-| Final flag delivery | Extracted stego message + Google Form link |
+| Final flag delivery | Decoded CyberChef output — plaintext flag + Google Form link |
 
 ---
 

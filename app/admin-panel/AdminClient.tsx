@@ -48,7 +48,11 @@ export default function AdminClient() {
           <button className="px-6 py-2 bg-primary-container text-on-primary-container font-label-caps text-label-caps rounded-sm hover:scale-95 transition-transform duration-150 cursor-pointer">BUY TICKETS</button>
         </div>
         <button className="md:hidden text-primary-fixed">
-          <span className="material-symbols-outlined">menu</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
         </button>
       </nav>
 
@@ -60,7 +64,9 @@ export default function AdminClient() {
             ELEVATION CONFIRMED.
           </h1>
           <div className="flex items-center gap-4 mt-2">
-            <span className="material-symbols-outlined text-primary-fixed animate-pulse" style={{ fontVariationSettings: "'FILL' 1" }}>security</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary-fixed animate-pulse">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
             <p className="font-code-sm text-code-sm text-on-surface-variant uppercase tracking-widest">
               ACCESS TIER: <span className="text-primary-fixed">ADMIN</span> | CLEARANCE: <span className="text-primary-fixed">UNRESTRICTED</span>
             </p>
@@ -112,7 +118,10 @@ export default function AdminClient() {
             <div className="absolute top-4 right-4 font-code-sm text-primary-fixed text-[12px] opacity-50 tracking-tighter">[ ENCRYPTED_BUFFER_V2 ]</div>
             
             <h2 className="font-headline-md text-headline-md text-primary-fixed mb-8 flex items-center gap-4">
-              <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>Terminal</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="4 17 10 11 4 5" />
+                <line x1="12" x2="20" y1="19" y2="19" />
+              </svg>
               CLASSIFIED TRANSMISSIONS
             </h2>
 

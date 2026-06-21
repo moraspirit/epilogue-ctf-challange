@@ -14,7 +14,7 @@ export async function GET() {
     }
   }
 
-  const response = NextResponse.json({
+  return NextResponse.json({
     status: 'online',
     uptime: '99.8%',
     nodes: {
@@ -26,13 +26,4 @@ export async function GET() {
       note: 'Protected resources are available at /api/vault for sessions with verified clearance. Consult your session cookies for access parameters.'
     })
   });
-
-  if (isAdmin) {
-    response.cookies.set('x-op-token', 'dW5sb2NrLXZhdWx0LTl4', {
-      path: '/',
-      httpOnly: false,
-    });
-  }
-
-  return response;
 }

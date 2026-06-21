@@ -1,7 +1,15 @@
 # 📄 CTF Chain — Full Content Copy
-**Version:** 1.0
+**Version:** 1.1
 **Status:** Ready for implementation
 **Note:** Theme/visual design TBD — will be added to `design.md` after Stitch prototypes. Flag format: `Epilogue{}`. Tone: Mysterious.
+
+---
+
+## Changelog
+
+| Date | Version | Change |
+|---|---|---|
+| 2026-06-21 | 1.1 | **Step 6 overhauled.** Vault POST success response updated: removed Google Drive image link and steganography hint. Added `payload` field containing the double-encoded flag (Hex → Base64). Added encoding hint: *"The response has been encoded for transmission. Strip the outer layer first, then the inner."* Step 6 section rewritten to reflect CyberChef decoding challenge (From Base64 → From Hex). Quick reference updated accordingly. |
 
 ---
 
@@ -327,11 +335,13 @@ Cookie value:   dW5sb2NrLXZhdWx0LTl4    (Base64 for: unlock-vault-9x)
 {
   "status": "unlocked",
   "transmission": "Vault unsealed. You have reached further than this system intended.",
-  "message": "Some files hide more than their surface reveals. What is visible is not always what is real.",
-  "hint": "A well-known browser-based recipe tool can extract more than meets the eye. No installation required. The image below contains a final message — if you know how to look.",
-  "resource": "https://drive.google.com/[YOUR-FILE-LINK-HERE]"
+  "message": "The system does not speak plainly. It never has.",
+  "hint": "The response has been encoded for transmission. Strip the outer layer first, then the inner.",
+  "payload": "[DOUBLE-ENCODED-FLAG-HERE — generate by: Plaintext → Hex → Base64]"
 }
 ```
+
+> **Implementation note:** The `payload` value is generated at build time by taking the final plaintext message (flag + Google Form link), converting it to Hex, then Base64-encoding the Hex string. Store the result as a hardcoded constant in `/api/vault/route.ts`. Players decode it using CyberChef: `From Base64` → `From Hex`.
 
 ### Error Response Body (Wrong Key)
 ```json
@@ -345,11 +355,19 @@ Cookie value:   dW5sb2NrLXZhdWx0LTl4    (Base64 for: unlock-vault-9x)
 ---
 ---
 
-## STEP 6 — Stego Image Embedded Message (Extracted via CyberChef)
+## STEP 6 — Double-Encoded Flag (Decoded via CyberChef)
 
-> **This is the final message hidden inside `final-stego.png` via LSB steganography + XOR cipher. Players extract it using CyberChef: Extract LSB → XOR Brute Force.**
+> **The final flag is delivered as a `payload` field inside the `/api/vault` POST success JSON. Players decode it using CyberChef: `From Base64` → `From Hex`. Two operations. No tools to install.**
 
-### Extracted Plaintext (After Decryption)
+### Encoding Process (For the Organiser)
+```
+Step 1: Start with the plaintext message below.
+Step 2: Convert the entire text to Hex.
+Step 3: Take the resulting Hex string and Base64-encode it.
+Step 4: The Base64 output is your `payload` value — paste it into /api/vault/route.ts.
+```
+
+### Plaintext Message (Before Encoding)
 ```
 — EPILOGUE SYSTEM // FINAL TRANSMISSION —
 
@@ -367,6 +385,15 @@ Submit the flag to claim your prize:
 [ SUBMISSION FORM ]: https://forms.google.com/[PLACEHOLDER-LINK]
 
 — ε
+```
+
+### How Players Decode (CyberChef Steps)
+```
+1. Go to gchq.github.io/CyberChef
+2. Paste the `payload` value into the Input box.
+3. Drag "From Base64" into the Recipe.
+4. Drag "From Hex" into the Recipe below it.
+5. The Output box shows the final plaintext message with the flag.
 ```
 
 ---
@@ -429,8 +456,14 @@ BODY:
 | 4A | User dashboard body | *"Access level is determined by what your session claims — not who you are."* |
 | 4B | Admin panel body + `/api/status` note | *"Look at what the system quietly reported… decode the cookie."* |
 | 5A | GET `/api/vault` response | Full POST instructions + cookie decode hint |
-| 5B | POST `/api/vault` success response | CyberChef hint + Google Drive image link |
-| 6 | Extracted stego message | Final flag + submission form link |
+| 5A | GET `/api/vault` response | Full POST instructions + cookie decode hint |
+| 5B | POST `/api/vault` success `payload` field | Double-encoded flag + hint: *"Strip the outer layer first, then the inner."* |
+| 6 | CyberChef output (From Base64 → From Hex) | Final flag + submission form link |
+
+---
+
+*End of content copy. Theme/visual styling to be added in `design.md` after Stitch prototypes are complete.*
+
 
 ---
 
