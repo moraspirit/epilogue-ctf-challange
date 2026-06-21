@@ -15,8 +15,17 @@ export async function verifyToken(token: string) {
     // Intentional Vulnerability: Manual parsing to allow alg: none
     const parts = token.split('.');
     if (parts.length === 2 || parts.length === 3) {
-      const header = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf-8'));
-      const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf-8'));
+      const decodeBase64Url = (str: string) => {
+        let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (base64.length % 4) base64 += '=';
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      };
+
+      const header = JSON.parse(decodeBase64Url(parts[0]));
+      const payload = JSON.parse(decodeBase64Url(parts[1]));
 
       if (header.alg === 'none') {
         // INTENTIONAL VULNERABILITY: Bypass signature verification

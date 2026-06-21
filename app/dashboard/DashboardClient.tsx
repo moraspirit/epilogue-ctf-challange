@@ -21,7 +21,15 @@ export default function DashboardClient() {
           <a className="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">ABOUT</a>
           <a className="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">RULES</a>
           <a className="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">CONTACT</a>
-          <button className="bg-primary-container text-on-primary px-4 py-2 font-label-caps text-label-caps active:scale-95 transition-transform cursor-pointer">BUY TICKETS</button>
+          <button className="flex items-center gap-2 bg-primary-container text-on-primary px-4 py-2 font-label-caps text-label-caps active:scale-95 transition-transform cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+              <path d="M13 5v2" />
+              <path d="M13 17v2" />
+              <path d="M13 11v2" />
+            </svg>
+            BUY TICKETS
+          </button>
         </nav>
       </header>
 
@@ -33,7 +41,7 @@ export default function DashboardClient() {
             AUTHENTICATION CONFIRMED.
           </h1>
           <p className="font-label-caps text-sm text-on-surface-variant mt-2 opacity-80 uppercase">
-            ACCESS TIER: USER | CLEARANCE: STANDARD
+            ACCESS TIER: <span className={"text-primary-fixed"}>USER</span> | CLEARANCE: <span className={"text-primary-fixed"}>STANDARD</span>
           </p>
         </div>
 
@@ -44,7 +52,13 @@ export default function DashboardClient() {
               {/* ID Tag */}
               <div className="absolute top-0 right-0 bg-outline-variant px-2 py-1 font-code-sm text-[10px] text-on-surface">REF_0042</div>
               <div className="flex items-center gap-3 mb-8">
-                <span className="material-symbols-outlined text-primary-fixed">sensors</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary-fixed">
+                  <circle cx="12" cy="12" r="2" />
+                  <path d="M16.2 7.8a6 6 0 0 1 0 8.4" />
+                  <path d="M19.1 4.9a10 10 0 0 1 0 14.2" />
+                  <path d="M7.8 16.2a6 6 0 0 1 0-8.4" />
+                  <path d="M4.9 19.1a10 10 0 0 1 0-14.2" />
+                </svg>
                 <h2 className="font-label-caps text-lg tracking-widest text-primary-fixed">SYSTEM PULSE</h2>
               </div>
               <div className="space-y-6">
@@ -95,7 +109,11 @@ export default function DashboardClient() {
               <div className="prose prose-invert max-w-none">
                 <div className="mb-8 flex items-center justify-between">
                   <span className="font-label-caps text-xs text-on-tertiary-container">[ SECURE_MESSAGE_DECRYPTED ]</span>
-                  <span className="material-symbols-outlined text-on-tertiary-container">lock_open</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-on-tertiary-container">
+                    <rect width="18" height="12" x="3" y="10" rx="2" />
+                    <path d="M7 10V7a5 5 0 0 1 9.9-1" />
+                    <circle cx="12" cy="16" r="1" />
+                  </svg>
                 </div>
                 
                 {/* Gameplay Copy */}
@@ -128,7 +146,10 @@ export default function DashboardClient() {
                   onClick={() => alert('SESSION PERSISTENCE CONFIRMED.')}
                 >
                   ACKNOWLEDGE
-                  <span className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
                 </button>
               </div>
             </div>
@@ -139,17 +160,28 @@ export default function DashboardClient() {
       {/* Bottom Navigation Shell */}
       <nav className="fixed bottom-0 left-0 w-full z-40 flex flex-wrap justify-center items-center gap-gutter py-4 px-margin-desktop bg-surface-container-lowest/90 backdrop-blur-sm border-t border-primary-fixed/30 shadow-[0_-4px_20px_rgba(0,255,65,0.1)]">
         <div className="flex items-center gap-2 text-primary-fixed">
-          <span className="material-symbols-outlined text-sm pulse-icon">calendar_today</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="pulse-icon">
+            <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+            <line x1="16" x2="16" y1="2" y2="6" />
+            <line x1="8" x2="8" y1="2" y2="6" />
+            <line x1="3" x2="21" y1="10" y2="10" />
+          </svg>
           <span className="font-label-caps text-label-caps">July 28, 2026</span>
         </div>
         <div className="hidden md:block w-px h-4 bg-outline-variant mx-2"></div>
         <div className="flex items-center gap-2 text-on-surface-variant hover:text-primary-fixed transition-colors cursor-pointer">
-          <span className="material-symbols-outlined text-sm">location_on</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
           <span className="font-label-caps text-label-caps">Lagaan</span>
         </div>
         <div className="hidden md:block w-px h-4 bg-outline-variant mx-2"></div>
         <div className="flex items-center gap-2 text-on-surface-variant hover:text-primary-fixed transition-colors cursor-pointer">
-          <span className="material-symbols-outlined text-sm">schedule</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
           <span className="font-label-caps text-label-caps">6:00 PM Onwards</span>
         </div>
       </nav>
