@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EPILOGUE '26 | SYSTEM ACCESS",
+  title: "EPILOGUE SYSTEM // ACCESS TERMINAL",
   description: "You weren't supposed to find this.",
 };
 

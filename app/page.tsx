@@ -1,13 +1,13 @@
 export default function Home() {
   return (
-    <div className="min-h-screen selection:bg-primary-container selection:text-on-primary bg-background text-on-surface font-body-md">
+    <div className="min-h-screen selection:bg-primary-container selection:text-on-primary bg-background text-on-surface font-body-md font-body-md">
       {/* Subtle Background Grid Overlay */}
       <div className="fixed inset-0 grid-overlay pointer-events-none z-0"></div>
 
       {/* TopNavBar */}
       <nav className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-background/80 backdrop-blur-md border-b border-outline-variant dark:border-outline-variant">
         <div className="font-headline-md text-headline-md text-on-surface tracking-widest">
-          EPILOGUE
+          [ EPILOGUE ]
         </div>
         <div className="hidden md:flex items-center gap-gutter">
           <a className="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">
@@ -43,16 +43,21 @@ export default function Home() {
               <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface font-bold">
                 You weren't supposed to find this.
               </h2>
-              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-lg leading-relaxed">
-                This is not a game with instructions.
-                This is not a tutorial.
-                If you need to be told where to start — you're already lost.
+              <p className="font-body-lg text-body-lg text-primary-fixed max-w-lg leading-relaxed font-semibold">
+                Someone left a door open inside the EPILOGUE system. Behind it: a flag, a secret, and a pair of tickets to EPILOGUE '26 waiting for whoever is clever enough to claim them.
               </p>
-              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-lg leading-relaxed">
-                The system has cracks. Find them.
-                The flag is real. The tickets are real.
-                The only question is whether you are.
-              </p>
+              <div className="space-y-4 text-on-surface-variant">
+                <p className="font-body-lg text-body-lg max-w-lg leading-relaxed">
+                  This is not a game with instructions.<br />
+                  This is not a tutorial.<br />
+                  If you need to be told where to start — you're already lost.
+                </p>
+                <p className="font-body-lg text-body-lg max-w-lg leading-relaxed">
+                  The system has cracks. Find them.<br />
+                  The flag is real. The tickets are real.<br />
+                  The only question is whether you are.
+                </p>
+              </div>
               <div className="bg-surface-container-low border-l-2 border-primary-fixed p-4 font-code-sm text-code-sm text-primary-fixed/80 bg-opacity-50">
                 <span className="opacity-50">[ ENCRYPTED_STUB ]</span><br/>
                 System initialization complete. Waveform patterns detected at 432Hz. Authorization token generated for the curious and the bold.
@@ -127,8 +132,29 @@ export default function Home() {
 
       </main>
 
+      {/* BottomNavBar */}
+      <nav className="fixed bottom-0 left-0 w-full z-40 flex flex-wrap justify-center items-center gap-gutter py-4 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest/90 backdrop-blur-sm border-t border-primary-fixed/30" style={{ boxShadow: "0 -4px 20px rgba(0, 255, 65, 0.1)" }}>
+        {/* Pill 1: Date */}
+        <div className="flex items-center gap-2 text-on-surface-variant hover:text-primary-fixed transition-colors font-label-caps text-label-caps group">
+          <span className="material-symbols-outlined text-[18px] group-hover:animate-pulse">calendar_today</span>
+          <span>July 28, 2026</span>
+        </div>
+        <div className="hidden md:block w-px h-4 bg-outline-variant"></div>
+        {/* Pill 2: Venue */}
+        <div className="flex items-center gap-2 text-primary-fixed font-label-caps text-label-caps">
+          <span className="material-symbols-outlined text-[18px] pulse-active">location_on</span>
+          <span>Lagaan</span>
+        </div>
+        <div className="hidden md:block w-px h-4 bg-outline-variant"></div>
+        {/* Pill 3: Time */}
+        <div className="flex items-center gap-2 text-on-surface-variant hover:text-primary-fixed transition-colors font-label-caps text-label-caps group">
+          <span className="material-symbols-outlined text-[18px] group-hover:rotate-45 transition-transform">schedule</span>
+          <span>6:00 PM Onwards</span>
+        </div>
+      </nav>
+
       {/* Footer */}
-      <footer className="w-full py-12 px-margin-mobile md:px-margin-desktop border-t border-outline-variant bg-surface text-center opacity-80">
+      <footer className="w-full py-unit px-margin-mobile md:px-margin-desktop mb-24 md:mb-20 flex justify-center text-center opacity-60 bg-background border-t border-outline-variant">
         <p className="font-code-sm text-code-sm text-on-tertiary-container terminal-typewriter inline-block">
           © EPILOGUE SYSTEM — All sessions monitored. All anomalies recorded.
         </p>
