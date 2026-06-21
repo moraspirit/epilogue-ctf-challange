@@ -112,7 +112,7 @@ The palette is strictly nocturnal, optimized for OLED displays and low-light env
 *   **Primary (Neon Green):** Used exclusively for interactive elements, data highlights, and status indicators. It should carry a CSS `drop-shadow` or `box-shadow` glow to simulate a CRT phosphor effect.
 *   **Background (Pure Black):** The foundation of the UI. This creates the "infinite depth" required for neon elements to pop.
 *   **Surfaces (Dark Grays):** Used for card containers and sectional divisions. These must remain distinct from the background but subtle enough to not compete with content.
-*   **Semantic Colors:** Red (#ffb4ab / #93000a) is reserved for "Critical System Failure" or "Sold Out" states, maintaining the high-contrast aesthetic.
+*   **Semantic Colors:** Red is reserved for "Critical System Failure" or "Sold Out" states, maintaining the high-contrast aesthetic.
 
 ## Typography
 
@@ -138,7 +138,7 @@ This design system follows a rigorous **8px grid system**, but uses a **4px base
 Traditional shadows are replaced by **Illumination and Borders**. In this dark environment, depth is perceived through light emission, not light obstruction.
 
 *   **Tier 0 (Background):** #0A0A0A. Often featuring a static-noise texture or grid lines.
-*   **Tier 1 (Surfaces):** #111111 with a 1px solid border of #1A1A1A or a custom neon/error border.
+*   **Tier 1 (Surfaces):** #111111 with a 1px solid border of #1A1A1A.
 *   **Tier 2 (Active/Hover):** Surfaces gain a 1px border of #00FF41 and an outer glow (`box-shadow: 0 0 10px rgba(0, 255, 65, 0.3)`).
 *   **Glitch Layer:** For temporary high-elevation elements (like modals), use a "split-RGB" border effect or a flickering animation to suggest system instability.
 
@@ -150,25 +150,12 @@ The shape language is **aggressive and architectural**.
 *   **Angled Accents:** Use 45-degree "dog-ear" clips on the corners of containers or buttons to mimic military-grade hardware interfaces.
 *   **Dividers:** Vertical and horizontal lines should be 1px wide, using the tertiary color or a low-opacity green.
 
-## Visual Effects & Animations
-
-To capture the feeling of an active, declassified surveillance grid, several atmospheric overlays and animations are defined:
-
-*   **CRT Scanlines (`.scanline` / `.crt-overlay`):**
-    - A screen-wide vertical scanline sweeping downwards continuously (`@keyframes scanline` moving a light green transparent band from `0%` to `100vh`).
-    - A static overlay representing CRT screen curvature and RGB grid lines (using standard linear-gradients for vertical scanlines and red/green/blue tiny pixel lines).
-*   **Atmospheric Laser Scanner:** An absolute-positioned thin green scanner line with a drop-shadow glow that sweeps vertically at random intervals across the viewport (`id="scanner"` with `requestAnimationFrame`).
-*   **Faint Glow Watermark:** Giant back-layered display headings (e.g. 403) scaled to large viewport widths (`25vw` to `35vw`), blurred, and rendered in ultra-low opacity green/red to form background context.
-
-## Components & Interactive States
+## Components
 
 *   **Buttons:** Primary buttons are solid #00FF41 with black #0A0A0A text. They have a 4px offset "ghost" border that appears on hover. Secondary buttons are transparent with a 1px green border.
 *   **Status Indicators:** Small circular or rectangular dots. Pulsing animations indicate "Live" or "Active Connection" states.
 *   **Cards:** Solid #111111 background. Headers are separated by a 1px line. All cards must feature a "terminal-style" ID tag in the top right corner (e.g., `REF_0042`).
-*   **Input Fields:** Ghost inputs with only a bottom border. On focus, the bottom border glows green (or red in error states). A caret prefix `>` dynamically fades in / shifts opacity on focus using `group-focus-within` transitions.
-*   **Progress Bars / Gauges:** Segmented blocks rather than smooth fills, mimicking vintage loading sequences.
+*   **Input Fields:** Ghost inputs with only a bottom border. On focus, the bottom border glows and a small ">" caret prefix appears.
+*   **Progress Bars:** Segmented blocks rather than smooth fills, mimicking vintage loading sequences.
 *   **Chips/Tags:** Monospace text enclosed in square brackets, e.g., `[ ENCRYPTED ]` or `[ STAGE_A ]`.
-*   **System Pulse Widget:** Compact metadata container displaying UPTIME, STATUS, and ACTIVE NODES with pulsing status dots (`.pulse-active`).
-*   **Live Data Stream Logs:** Rolling hex stream blocks displaying random `0x##` changes, with typewriter reveal logic, and pulsed lines.
-*   **Typewriter Decryptor Hover effect:** JavaScript-driven character decoding scrambling matrix effect when hover actions occur on label components.
-*   **Glitch text:** Split RGB text shadows (`text-shadow: 2px 0 #ff003c, -2px 0 #00e6ff`) that shift dynamically on hover or trigger keyframes.
+*   **Terminal Output:** A specific component for logging system events or ticket purchase steps, using a typewriter reveal animation.

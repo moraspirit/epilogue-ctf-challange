@@ -77,7 +77,7 @@ export default function DashboardClient() {
                   <div className="bg-primary-fixed w-1/4 h-full"></div>
                   <div className="bg-outline-variant w-1/4 h-full"></div>
                 </div>
-                <p className="font-code-sm text-[10px] mt-2 text-on-tertiary-container">MEMORY UTILIZATION: OPTIMAL</p>
+                <p className="font-code-sm text-[10px] mt-2 text-on-tertiary-container">All systems nominal. Protected resources available via authorised endpoints.</p>
               </div>
             </div>
 

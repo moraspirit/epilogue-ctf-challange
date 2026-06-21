@@ -1,25 +1,101 @@
-import { Metadata } from 'next';
+'use client';
 
-export const metadata: Metadata = {
-  title: 'EPILOGUE // SYSTEM HEALTH',
-};
+import { useState, useEffect } from 'react';
 
 export default function SystemHealth() {
+  const [typedText, setTypedText] = useState('');
+  const [isGlitching, setIsGlitching] = useState(false);
+  const fullText = "There is nothing for you here. The system is fine. Are you?";
+
+  useEffect(() => {
+    document.title = "EPILOGUE // SYSTEM HEALTH";
+  }, []);
+
+  // Typewriter effect with initial 1-second delay
+  useEffect(() => {
+    let index = 0;
+    const speed = 40;
+    const delayTimer = setTimeout(() => {
+      const typeInterval = setInterval(() => {
+        setTypedText(fullText.substring(0, index + 1));
+        index++;
+        if (index >= fullText.length) {
+          clearInterval(typeInterval);
+        }
+      }, speed);
+      return () => clearInterval(typeInterval);
+    }, 1000);
+
+    return () => clearTimeout(delayTimer);
+  }, []);
+
+  // Random RGB split text glitch effect
+  useEffect(() => {
+    const glitchInterval = setInterval(() => {
+      if (Math.random() > 0.85) {
+        setIsGlitching(true);
+        setTimeout(() => setIsGlitching(false), 100);
+      }
+    }, 1000);
+    return () => clearInterval(glitchInterval);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-on-surface font-code-sm flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-lg border border-primary-fixed bg-surface-container-lowest p-8">
-        <h1 className="font-headline-md text-primary-fixed uppercase mb-6">
-          [ ALL SYSTEMS OPERATIONAL ]
-        </h1>
-        <div className="space-y-4 text-primary-fixed/80 text-lg">
-          <p>There is nothing for you here.</p>
-          <p>The system is fine.</p>
-          <p>Are you?</p>
+    <div className="bg-[#0a0a0a] min-h-screen text-on-surface select-none relative overflow-hidden flex flex-col items-center justify-center">
+      {/* Subtle atmospheric radial grid */}
+      <div 
+        className="fixed inset-0 pointer-events-none opacity-[0.03] z-0" 
+        style={{ backgroundImage: 'radial-gradient(#00FF41 0.5px, transparent 0.5px)', backgroundSize: '32px 32px' }}
+      />
+      
+      {/* CRT and Scanline overlays */}
+      <div className="crt-overlay"></div>
+      <div className="scanline-403"></div>
+
+      <main className="relative z-10 flex flex-col items-center justify-center min-h-screen w-full overflow-hidden px-margin-desktop">
+        {/* Massive Background Text Watermark */}
+        <div className="absolute inset-0 flex items-center justify-center z-0 select-none pointer-events-none">
+          <h1 className="font-display-lg text-[25vw] md:text-[35vw] text-primary-fixed opacity-10 blur-sm uppercase tracking-tighter leading-none">
+            200
+          </h1>
         </div>
-        <div className="mt-8 pt-4 border-t border-primary-fixed/30 text-primary-fixed font-bold">
-          — EPILOGUE SYSTEM
+
+        {/* Foreground Content Card */}
+        <div className="relative z-10 flex flex-col items-center text-center max-w-2xl">
+          {/* Restricted Title Header */}
+          <div className="mb-gutter overflow-hidden">
+            <h2 
+              className="font-headline-lg text-headline-lg text-primary-fixed tracking-[0.2em] uppercase glitch-flicker transition-all duration-75"
+              style={{ textShadow: isGlitching ? '2px 0 #ff0000, -2px 0 #0000ff' : 'none' }}
+            >
+              [ ALL SYSTEMS OPERATIONAL ]
+            </h2>
+          </div>
+
+          {/* Typewritten message */}
+          <p className="font-body-md text-body-md text-primary-fixed leading-relaxed max-w-md mb-8 min-h-[48px] opacity-80">
+            {typedText}
+          </p>
+
+          {/* Brand Signature */}
+          <div className="mt-4">
+            <span className="font-code-sm text-code-sm text-primary-fixed uppercase tracking-widest terminal-cursor">
+              — EPILOGUE SYSTEM
+            </span>
+          </div>
+
+          {/* Status Badges */}
+          <div className="absolute top-[-100px] sm:top-[-120px] md:top-[-150px] flex items-center gap-2">
+            <div className="w-2 h-2 bg-primary-fixed rounded-full animate-pulse"></div>
+            <span className="font-label-caps text-label-caps text-primary-fixed opacity-50 uppercase tracking-widest">[ NOMINAL ]</span>
+          </div>
+
+          <div className="absolute bottom-[-150px] flex flex-col items-center gap-1 opacity-20">
+            <span className="font-code-sm text-[10px] text-primary-fixed uppercase tracking-tighter">ANOMALY DETECTED: NONE</span>
+            <span className="font-code-sm text-[10px] text-primary-fixed uppercase tracking-tighter">SESSION: MONITORING_ACTIVE</span>
+          </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

@@ -112,7 +112,9 @@ export default function PortalAdmin() {
               Identify yourself.
             </h1>
             <p className="font-code-sm text-code-sm text-on-surface-variant">
-              Enter the clearance credentials found in your encrypted payload. Unauthorized access is logged.
+              This terminal is not for visitors.<br />
+              If you found this path — you already know more than you were supposed to.<br />
+              Credentials are required to proceed.
             </p>
           </div>
 
@@ -120,7 +122,7 @@ export default function PortalAdmin() {
           {hasError && (
             <div className="mb-6 p-4 bg-error-container/20 border border-error-container text-error font-code-sm text-sm flex items-center gap-3 animate-pulse">
               <span className="material-symbols-outlined">warning</span>
-              <span>AUTHENTICATION FAILED. The system does not recognise you — yet. Look at what the page is already running.</span>
+              <span>AUTHENTICATION FAILED.<br/>The system does not recognise you — yet.<br/>The answer is closer than you think. Look at what the page is already running.</span>
             </div>
           )}
 
@@ -156,7 +158,7 @@ export default function PortalAdmin() {
                     className="w-full bg-transparent border-none focus:outline-none focus:ring-0 text-primary-fixed font-label-caps placeholder:text-on-tertiary-container/30 py-2" 
                     id="operator-id" 
                     name="operator-id" 
-                    placeholder="X-####-####" 
+                    placeholder="ax9vortex" 
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
@@ -178,7 +180,7 @@ export default function PortalAdmin() {
                     className="w-full bg-transparent border-none focus:outline-none focus:ring-0 text-primary-fixed font-label-caps placeholder:text-on-tertiary-container/30 py-2" 
                     id="access-code" 
                     name="access-code" 
-                    placeholder="********" 
+                    placeholder="••••••••••" 
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -202,7 +204,8 @@ export default function PortalAdmin() {
           </div>
           
           <p className="mt-6 text-center italic font-body-md text-on-tertiary-container text-sm opacity-80">
-            &quot;All authentication attempts are recorded and timestamped.&quot;
+            All authentication attempts are recorded and timestamped.<br />
+            Unauthorised access will be reported to system administrators.
           </p>
         </div>
       </main>

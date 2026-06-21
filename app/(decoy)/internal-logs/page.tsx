@@ -7,6 +7,10 @@ export default function InternalLogs() {
   const [isGlitching, setIsGlitching] = useState(false);
   const fullText = "You reached somewhere real. But this is not the path. Go back. Think again.";
 
+  useEffect(() => {
+    document.title = "EPILOGUE // ACCESS DENIED";
+  }, []);
+
   // Typewriter effect with initial 1-second delay
   useEffect(() => {
     let index = 0;

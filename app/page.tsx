@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Home() {
   return (
     <div className="min-h-screen selection:bg-primary-container selection:text-on-primary bg-background text-on-surface font-body-md font-body-md">
@@ -79,7 +81,13 @@ export default function Home() {
             <div className="absolute -top-10 -right-10 w-32 h-32 border-t-2 border-r-2 border-primary-fixed/30 pointer-events-none"></div>
             <div className="absolute -bottom-10 -left-10 w-32 h-32 border-b-2 border-l-2 border-primary-fixed/30 pointer-events-none"></div>
             <div className="relative overflow-hidden aspect-[4/5] md:aspect-square bg-surface-container-high border border-outline-variant">
-              <img className="w-full h-full object-cover grayscale contrast-125 opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 ease-in-out scale-105 group-hover:scale-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo69zvC2OkO5jZBuJj8HvqJTToa5PSb9_dJCF7W51yWSbLr4BsCzyVSCAITojBwWSEKDqyINxonJWwA6nMDFs_SoA3rKHmDue00yuqdb4F4w1-I468reL8iuAumxEkH-PfZADhox2kO-7m6y7AKXV9b3bsDu8BE82zCDj1z9FpJvDIeKK7-z8Q9Quydg1t81-I0fm_xCyhvpVVGPk35etmvxIFBf2XtNOSMk0gKguhwF1-fayJLRktWRQde7et9v7sdDNGF4UWPu9u" alt="Hero Image" />
+              <Image 
+                src="/images/hero-concert.png" 
+                alt="Epilogue Concert" 
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover grayscale contrast-125 opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 ease-in-out scale-105 group-hover:scale-100" 
+              />
               {/* Digital Glitch Overlay Elements */}
               <div className="absolute top-4 right-4 bg-background/80 backdrop-blur-sm border border-primary-fixed/50 px-3 py-1 font-code-sm text-code-sm text-primary-fixed">
                 REF_ID: //TRM_8829
