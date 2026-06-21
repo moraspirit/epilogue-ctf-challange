@@ -84,8 +84,8 @@ export default function PortalAdmin() {
 
       {/* TopNavBar */}
       <nav className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-background/80 backdrop-blur-md border-b border-outline-variant dark:border-outline-variant">
-        <div className="font-headline-md text-headline-md text-on-surface dark:text-on-surface tracking-widest uppercase">
-          EPILOGUE
+        <div className="flex items-center">
+          <img src="/images/epilogue-logo.png" alt="Epilogue Logo" className="h-12 w-auto" />
         </div>
         <div className="hidden md:flex items-center gap-gutter">
           <a className="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">ABOUT</a>
