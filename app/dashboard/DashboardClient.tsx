@@ -5,9 +5,8 @@ import { useEffect, useState } from 'react';
 export default function DashboardClient() {
   const [currentDateString, setCurrentDateString] = useState('');
 
-  // Silently call /api/status in the background
+  // Silently called after elevation
   useEffect(() => {
-    fetch('/api/status').catch(console.error);
     setCurrentDateString(new Date().toISOString().split('T')[0]);
   }, []);
 
