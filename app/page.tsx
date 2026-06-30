@@ -22,9 +22,12 @@ export default function Home() {
             CONTACT
           </a>
         </div>
-        <button className="bg-primary-container text-on-primary font-label-caps text-label-caps px-6 py-2 cyber-border hover:bg-primary-fixed-dim transition-all active:scale-95 duration-150">
+        <a
+          href="https://epilogue.moraspirit.com/"
+          className="bg-primary-container text-on-primary font-label-caps text-label-caps px-6 py-2 cyber-border hover:bg-primary-fixed-dim transition-all active:scale-95 duration-150"
+        >
           BUY TICKETS
-        </button>
+        </a>
       </nav>
 
       <main className="relative z-10 pt-16 pb-28 md:pb-32">

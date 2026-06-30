@@ -45,7 +45,12 @@ export default function AdminClient() {
           <a className="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">RULES</a>
           <a className="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">CONTACT</a>
           <div className="w-px h-4 bg-outline-variant mx-2"></div>
-          <button className="px-6 py-2 bg-primary-container text-on-primary-container font-label-caps text-label-caps rounded-sm hover:scale-95 transition-transform duration-150 cursor-pointer">BUY TICKETS</button>
+          <a
+            href="https://epilogue.moraspirit.com/"
+            className="px-6 py-2 bg-primary-container text-on-primary-container font-label-caps text-label-caps rounded-sm hover:scale-95 transition-transform duration-150 cursor-pointer"
+          >
+            BUY TICKETS
+          </a>
         </div>
         <button className="md:hidden text-primary-fixed">
           <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -23,7 +23,10 @@ export default function DashboardClient() {
           <a className="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">ABOUT</a>
           <a className="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">RULES</a>
           <a className="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">CONTACT</a>
-          <button className="flex items-center gap-2 bg-primary-container text-on-primary px-4 py-2 font-label-caps text-label-caps active:scale-95 transition-transform cursor-pointer">
+          <a
+            href="https://epilogue.moraspirit.com/"
+            className="flex items-center gap-2 bg-primary-container text-on-primary px-4 py-2 font-label-caps text-label-caps active:scale-95 transition-transform cursor-pointer"
+          >
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
               <path d="M13 5v2" />
@@ -31,7 +34,7 @@ export default function DashboardClient() {
               <path d="M13 11v2" />
             </svg>
             BUY TICKETS
-          </button>
+          </a>
         </nav>
       </header>
 

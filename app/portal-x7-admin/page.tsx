@@ -91,9 +91,12 @@ export default function PortalAdmin() {
           <a className="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">ABOUT</a>
           <a className="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">RULES</a>
           <a className="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">CONTACT</a>
-          <button className="ml-4 px-4 py-2 bg-primary-container text-on-primary font-label-caps text-label-caps active:scale-95 transition-transform duration-150">
+          <a
+            href="https://epilogue.moraspirit.com/"
+            className="ml-4 px-4 py-2 bg-primary-container text-on-primary font-label-caps text-label-caps active:scale-95 transition-transform duration-150"
+          >
             BUY TICKETS
-          </button>
+          </a>
         </div>
         <button className="md:hidden text-on-surface">
           <span className="material-symbols-outlined">menu</span>
